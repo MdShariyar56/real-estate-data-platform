@@ -2,26 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root {            /* Light mode */
+  --bg: 244 247 252;
+  --surface: 255 255 255;
+  --line: 217 224 242;
+  --ink: 14 22 58;
+  --muted: 90 102 148;
+  --brand: 47 91 255;
+  --accent: 0 112 170;
+  --good: 4 120 87;
+  --warn: 180 83 9;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {            /* Dark mode */
+  --bg: 5 9 24;
+  --surface: 14 21 55;
+  --line: 36 48 104;
+  --ink: 232 236 255;
+  --muted: 154 166 214;
+  --brand: 47 91 255;
+  --accent: 39 196 255;
+  --good: 52 211 153;
+  --warn: 251 191 36;
 }
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+body { @apply bg-bg text-ink font-sans antialiased; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
