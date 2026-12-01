@@ -139,7 +139,22 @@ export default function Navbar() {
       onMouseLeave={handleMouseLeave}
       className="relative z-50 flex w-full flex-col items-center px-3 py-4 sm:px-6 sm:py-5 lg:py-6"
     >
-      
+      {/* Page blur: fades in behind the navbar while a dropdown or the mobile menu is open */}
+      <AnimatePresence>
+        {(openId || drawerOpen) && (
+          <motion.div
+            key="backdrop"
+            aria-hidden="true"
+            onMouseEnter={() => openId && handleMouseLeave()}
+            onClick={closeAll}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.2 }}
+            className="fixed inset-0 -z-10 bg-black/30 backdrop-blur-md"
+          />
+        )}
+      </AnimatePresence>
 
       {/* Wrapper for Capsule + Desktop Mega-Menu */}
       <div className="relative mx-auto w-full max-w-4xl">
@@ -261,7 +276,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Desktop Floating Mega-Menu Dropdown */}
+        {/* Desktop Floating Mega-Menu Dropdown (centered with inset-x-0 + mx-auto) */}
         <AnimatePresence>
           {activeMegaItem && (
             <motion.div
@@ -272,7 +287,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.98 }}
               transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-              className={`absolute left-1/2 top-full z-50 hidden -translate-x-1/2 pt-3 lg:block ${
+              className={`absolute inset-x-0 top-full z-50 mx-auto hidden pt-3 lg:block ${
                 activeMegaItem.groups.length > 1 ? "w-[560px]" : "w-[340px]"
               }`}
             >
